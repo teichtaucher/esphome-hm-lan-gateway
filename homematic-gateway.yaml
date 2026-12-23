@@ -1,0 +1,85 @@
+# HomeMatic-LAN-Gateway fuer OpenCCU
+# ESP32 D1 Mini + HM-MOD-RPI-PCB, Anbindung ueber WLAN
+#
+#   ESP32 IO17 (TX)  -> Funkmodul Pin 8
+#   ESP32 IO16 (RX)  <- Funkmodul Pin 10
+#   ESP32 IO22       -> Funkmodul Pin 12 (Reset)
+#   ESP32 3V3        -> Funkmodul Pin 1
+#   ESP32 GND        -> Funkmodul Pin 6
+
+esphome:
+  name: homematic-gateway
+  friendly_name: Homematic Gateway
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+external_components:
+  # Aus GitHub statt lokal:
+  # - source: github://teichtaucher/esphome-hm-lan-gateway
+  #   components: [hm_lan_gateway]
+  - source:
+      type: local
+      path: components
+    components: [hm_lan_gateway]
+
+logger:
+
+api:
+  reboot_timeout: 0s   # laeuft auch weiter, wenn Home Assistant neu startet
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none   # wichtig: sonst verzoegerte Funkantworten
+  # In OpenCCU wird die IP fest eingetragen. Entweder hier setzen
+  # oder in der FritzBox "immer die gleiche IPv4-Adresse zuweisen".
+  # manual_ip:
+  #   static_ip: 192.168.178.60
+  #   gateway: 192.168.178.1
+  #   subnet: 255.255.255.0
+  ap:
+    ssid: "Homematic-GW Fallback"
+
+captive_portal:
+
+uart:
+  id: uart_funkmodul
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 115200
+  rx_buffer_size: 2048
+
+hm_lan_gateway:
+  uart_id: uart_funkmodul
+  reset_pin: GPIO22
+  connected:
+    name: "OpenCCU verbunden"
+  module:
+    name: "Funkmodul"
+  status:
+    name: "Status"
+  serial:
+    name: "Seriennummer"
+  module_firmware:
+    name: "Modul-Firmware"
+  reset_button:
+    name: "Funkmodul neu starten"
+  flash_button:
+    name: "Funkmodul auf 1.4.1 flashen"
+
+sensor:
+  - platform: wifi_signal
+    name: "WLAN Signal"
+    update_interval: 60s
+  - platform: uptime
+    name: "Laufzeit"
+
+button:
+  - platform: restart
+    name: "Gateway neu starten"
