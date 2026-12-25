@@ -12,8 +12,8 @@ Nur klassisches HomeMatic (BidCos-RF), kein Homematic IP.
 | IO22 | Pin 12 | Reset |
 
 ## Installation
-1. `homematic-gateway.yaml` nach `/config/esphome/` kopieren und unter `external_components`
-   die Quelle waehlen: lokaler Ordner `components` oder dieses GitHub-Repo.
+1. `homematic-gateway.yaml` nach `/config/esphome/` kopieren. Die Komponente laedt ESPHome selbst
+   aus diesem GitHub-Repo. Alternativ unter `external_components` den lokalen Ordner `components` waehlen.
 2. In `secrets.yaml` muessen `wifi_ssid` und `wifi_password` stehen.
 3. Im ESPHome-Dashboard installieren, beim ersten Mal per USB.
 4. In der FritzBox eine feste IP vergeben.

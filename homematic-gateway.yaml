@@ -8,7 +8,7 @@
 #   ESP32 GND        -> Funkmodul Pin 6
 
 esphome:
-  name: homematic-gateway
+  name: esphome-hm-lan-gateway
   friendly_name: Homematic Gateway
 
 esp32:
@@ -17,13 +17,13 @@ esp32:
     type: esp-idf
 
 external_components:
-  # Aus GitHub statt lokal:
-  # - source: github://teichtaucher/esphome-hm-lan-gateway
-  #   components: [hm_lan_gateway]
-  - source:
-      type: local
-      path: components
+  - source: github://teichtaucher/esphome-hm-lan-gateway
     components: [hm_lan_gateway]
+  # Lokaler Ordner statt GitHub:
+  # - source:
+  #     type: local
+  #     path: components
+  #   components: [hm_lan_gateway]
 
 logger:
 
