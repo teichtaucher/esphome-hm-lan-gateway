@@ -3,10 +3,12 @@
 ESP32 D1 Mini + HM-MOD-RPI-PCB als zusaetzliches BidCos-RF-Gateway fuer OpenCCU, ueber WLAN.
 OpenCCU laeuft als Add-on in Home Assistant. Mit dem Nutzer Deutsch sprechen.
 
-## Stand (23.12.2026)
-- Kern, ESPHome-Huelle und Tests fertig. ESP32-Build mit ESPHome 2026.12.2 / ESP-IDF lief durch,
-  dabei waren mdns und captive_portal abgeschaltet (Server in der Testumgebung gesperrt).
-- NOCH NIE mit echtem Funkmodul gelaufen, auch das Flashen nicht.
+## Stand (25.12.2026)
+- Laeuft mit echtem Funkmodul (Firmware 1.4.1 war schon drauf): von OpenCCU verbunden, ein Geraet fest
+  zugeordnet und erfolgreich bedient. Dauerbetrieb noch nicht erprobt.
+- `homematic-gateway.yaml` entspricht der laufenden Installation (ESPHome 2026.12.2, ESP-IDF).
+- Das Flashen des Funkmoduls ist NOCH NIE mit echter Hardware gelaufen.
+- Zweck: Dachfenster. Die Gartenbewaesserung haengt an einem eigenen Pi Zero, nicht hier.
 
 ## Aufbau
 - `components/hm_lan_gateway/gateway_core.*`: Protokoll und Zustandsautomat, ohne ESPHome-Includes.
@@ -35,6 +37,6 @@ Eigener Code MIT, Protokoll nach hmlangw (MIT). Quellcode von eQ-3 (OpenCCU-Base
 nur zum Nachlesen, nichts daraus uebernehmen. eQ-3-Firmware nicht ins Repo legen.
 
 ## Offen
-1. Erster Start mit echtem Modul, Log auswerten
-2. Flashen auf 1.4.1 mit einem entbehrlichen Modul
-3. Dauertest mit unkritischem Geraet, erst danach die Gartenbewaesserung
+1. Dauertest mit unkritischem Geraet, Verbindungsabbrueche beobachten
+2. Dachfenster zuordnen, vorher pruefen: nur Aktoren `HM-...`, kein `HmIP-...`
+3. Flashen auf 1.4.1 nur mit einem entbehrlichen Modul testen
