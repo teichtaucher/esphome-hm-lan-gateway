@@ -9,7 +9,9 @@
 
 esphome:
   name: esphome-hm-lan-gateway
-  friendly_name: Homematic Gateway
+  friendly_name: esphome-hm-lan-gateway
+  min_version: 2026.4.0
+  name_add_mac_suffix: false
 
 esp32:
   variant: esp32
@@ -28,7 +30,6 @@ external_components:
 logger:
 
 api:
-  reboot_timeout: 0s   # laeuft auch weiter, wenn Home Assistant neu startet
 
 ota:
   - platform: esphome
@@ -43,10 +44,6 @@ wifi:
   #   static_ip: 192.168.178.60
   #   gateway: 192.168.178.1
   #   subnet: 255.255.255.0
-  ap:
-    ssid: "Homematic-GW Fallback"
-
-captive_portal:
 
 uart:
   id: uart_funkmodul
